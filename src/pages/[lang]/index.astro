@@ -30,12 +30,12 @@ const { lang, messages } = await getI18n(Astro.url);
 <BaseLayout lang={lang} title={messages.meta.title} description={messages.meta.description} messages={messages}>
   <Header lang={lang} messages={messages} />
   <main>
-    <Hero lang={lang} messages={messages} />
+    <Hero messages={messages} />
     <QuickStart lang={lang} messages={messages} />
     <About messages={messages} />
     <Ecosystem messages={messages} />
     <History messages={messages} />
-    <Guide messages={messages} />
+    <Guide lang={lang} messages={messages} />
     <Weather lang={lang} messages={messages} />
     <Services messages={messages} />
     <Planner messages={messages} />

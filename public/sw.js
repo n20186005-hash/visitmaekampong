@@ -4,7 +4,7 @@
  * - Stale-while-revalidate for same-origin navigations & static assets
  * - Never caches cross-origin requests (Google Maps / fonts / GA4)
  */
-const VERSION = 'mk-v1';
+const VERSION = 'mk-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 

@@ -371,7 +371,7 @@
     "coordsLabel": "18.8642°N, 99.3498°E",
     "viewLocation": "在 Google 地圖上檢視位置",
     "cta1": "探索村落故事",
-    "cta2": "即時氣象與指南",
+    "cta2": "天氣預報與遊玩指南",
     "boardCategory": "村落",
     "boardTitle": "湄甘蓬",
     "boardEn": "Mae Kampong Village",
@@ -964,7 +964,9 @@
   },
   "weather": {
     "label": "天氣",
-    "heading": "湄甘蓬即時天氣與 7 天預報",
+    "heading": "清邁天氣預報",
+      "forecastNote": "泰國氣象局提供清邁府的天氣預報。湄甘蓬村的山區天氣可能與清邁府預報不同。",
+      "forecastLink": "查看清邁官方天氣預報（英文）",
     "lead": "村落海拔約 1,300 米，比清邁市區低好幾度。上山前先看天氣，清晨記得帶一件保暖外套。",
     "nowTitle": "當前實況",
     "feelsLike": "體感溫度",
@@ -1426,7 +1428,7 @@
       }
     ],
     "factTitle": "參考資料",
-    "factText": "天氣來自 Open-Meteo；評分來自 Google 評價；位置依據 GPS 座標與 Plus Code。",
+    "factText": "清邁府預報由泰國氣象局提供。評分來自 Google 評價，位置依據 GPS 座標與 Plus Code。",
     "reviewTitle": "評價",
     "reviewSync": "評價 · 同步時間 2026 年 11 月 16 日",
     "reviewSource": "同步自 Google 地圖使用者評價，同步時間 2026 年 11 月 16 日；版權歸原作者與 Google 地圖所有。",
@@ -1447,15 +1449,15 @@
       "sections": [
         {
           "h": "我們收集的資訊",
-          "p": "本站不強制填寫個人資訊，也不儲存可識別身份的資料。"
+          "p": "閱讀本指南無需註冊。網站託管服務商會處理連線請求的技術資訊，以提供服務並維護網站安全。"
         },
         {
           "h": "Cookie 與分析",
-          "p": "我們僅使用 Cookie 記住語言設定，不與第三方共享用於營銷的資料。"
+          "p": "Google Analytics 預設關閉。若在 Cookie 設定中允許，Google Analytics 會使用 Cookie 並接收頁面瀏覽及基本裝置與瀏覽器資訊，以統計網站使用情況。你可隨時在 Cookie 設定中關閉。"
         },
         {
           "h": "外部連結",
-          "p": "本站連結至 Google 地圖與第三方來源，各自有其隱私政策。"
+          "p": "Google 地圖及 Viator 等外部服務均有各自的隱私政策。點選 Viator 聯盟連結時，連結會將聯盟歸因資訊傳給 Viator。"
         },
         {
           "h": "聯絡我們",
@@ -1484,18 +1486,23 @@
     "cookies": {
       "title": "Cookie 設定",
       "updated": "最近更新：2026",
-      "intro": "Cookie 幫助記住語言設定並改善體驗，你可以在下方開關。",
+      "intro": "你可選擇是否允許 Google Analytics 使用 Cookie 統計瀏覽情況。統計預設關閉，你可隨時返回此頁變更設定。",
+      "analyticsAllow": "允許瀏覽統計",
+      "analyticsDeny": "關閉瀏覽統計",
+      "analyticsOn": "瀏覽統計已啟用。",
+      "analyticsOff": "瀏覽統計已關閉。",
+      "analyticsUnavailable": "瀏覽器未能儲存此設定。",
       "categories": [
         {
           "h": "必要 Cookie",
-          "p": "用於語言選擇等基本功能",
+          "p": "瀏覽器會在本機儲存你的統計設定，以便下次造訪時套用。",
           "status": "已啟用",
           "subStatus": "必要",
           "active": true
         },
         {
           "h": "分析 Cookie",
-          "p": "以不可識別身份的方式瞭解使用情況",
+          "p": "啟用後，Google Analytics 會接收頁面瀏覽和裝置資訊，以統計網站使用情況。",
           "status": "已停用",
           "subStatus": "可選",
           "active": false
@@ -1585,7 +1592,7 @@
     "cookies": "Cookie 設定",
     "disclaimerLead": "本站為獨立景點科普指南，用於學習、研究與推廣保育。",
     "unofficial": "本網站是一個獨立的旅遊資訊項目。我們與任何政府機構或官方組織均無關聯。",
-    "dataSource": "天氣來自 Open-Meteo；評分與評價同步自谷歌地圖（Google Maps）使用者評價 · 2026 年 9 月。",
+    "dataSource": "清邁府天氣預報來自泰國氣象局；評分與評論來自 Google 地圖使用者評價 · 2026 年 9 月。",
     "reviewSource": "同步自 Google 地圖使用者評價，同步時間 2026 年 9 月；版權歸原作者與 Google 地圖所有。",
     "imageCopyright": "圖片產權：本網站所展示的所有圖片產權及版權均歸原攝影者所有。",
     "copyright": "© 2026 湄甘蓬村 · 版權所有"

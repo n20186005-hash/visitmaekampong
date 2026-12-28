@@ -172,19 +172,90 @@ const jsonLd = [touristAttraction, webSite, breadcrumb, faqPage].filter(Boolean)
       rel="stylesheet"
     />
 
-    <!-- Google tag (gtag.js) — GA4 -->
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.ga4Id}`} is:inline></script>
-    <script is:inline define:vars={{ ga4Id: siteConfig.ga4Id }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', ga4Id);
-    </script>
-
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="grain">
     <slot />
+    <script is:inline define:vars={{ ga4Id: siteConfig.ga4Id, cookieDomain: new URL(siteConfig.domain).hostname }}>
+      const storageKey = 'mae-kampong-analytics';
+      const disableKey = 'ga-disable-' + ga4Id;
+      const settings = document.querySelector('[data-analytics-settings]');
+      let started = false;
+
+      function readPreference() {
+        try {
+          return localStorage.getItem(storageKey) === 'allow';
+        } catch {
+          return false;
+        }
+      }
+
+      function setStatus(status) {
+        settings?.querySelectorAll('[data-analytics-status]').forEach((message) => {
+          message.hidden = message.dataset.analyticsStatus !== status;
+        });
+      }
+
+      function clearAnalyticsCookies() {
+        for (const entry of document.cookie.split(';')) {
+          const name = entry.trim().split('=')[0];
+          if (name !== '_ga' && !name.startsWith('_ga_')) continue;
+          document.cookie = name + '=; Max-Age=0; Path=/';
+          document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + cookieDomain;
+        }
+      }
+
+      function applyPreference() {
+        const allowed = readPreference();
+        window[disableKey] = !allowed;
+        if (!allowed) {
+          clearAnalyticsCookies();
+          setStatus('off');
+          if (started) window.location.reload();
+          return;
+        }
+        setStatus('on');
+        if (started) return;
+        started = true;
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('consent', 'default', {
+          analytics_storage: 'granted',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+        });
+        gtag('js', new Date());
+        gtag('config', ga4Id, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+        document.head.append(tag);
+      }
+
+      settings?.querySelectorAll('[data-analytics-choice]').forEach((button) => {
+        button.addEventListener('click', () => {
+          try {
+            localStorage.setItem(storageKey, button.dataset.analyticsChoice);
+          } catch {
+            setStatus('unavailable');
+            return;
+          }
+          applyPreference();
+        });
+      });
+      window.addEventListener('storage', (event) => {
+        if (event.key === storageKey || event.key === null) applyPreference();
+      });
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) applyPreference();
+      });
+      applyPreference();
+    </script>
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {

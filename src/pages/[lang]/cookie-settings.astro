@@ -25,13 +25,23 @@ const meta = { title: `${legal.title} — ${m.footer.brand.name}`, description: 
         <section class="rounded-xl border border-stone-200 p-5">
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-semibold text-stone-800">{c.h}</h2>
-            <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-700">{c.status}</span>
+            {c.active && <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-700">{c.status}</span>}
           </div>
           <p class="mt-2 text-stone-700">{c.p}</p>
-          <p class="mt-2 text-sm text-stone-500">{'sub' in c ? c.sub : ''} · {c.subStatus}</p>
+          <p class="mt-2 text-sm text-stone-500">{c.subStatus}</p>
         </section>
       ))}
     </div>
-    <p class="mt-6 text-sm text-stone-500">{legal.consent}</p>
+    <div data-analytics-settings class="mt-6">
+      <div class="flex flex-wrap gap-3">
+        <button type="button" data-analytics-choice="allow" class="rounded-lg border border-teak px-4 py-3 font-semibold text-teak hover:bg-teak/10">{legal.analyticsAllow}</button>
+        <button type="button" data-analytics-choice="deny" class="rounded-lg border border-teak px-4 py-3 font-semibold text-teak hover:bg-teak/10">{legal.analyticsDeny}</button>
+      </div>
+      <p class="mt-3 text-sm text-stone-700" role="status" aria-live="polite">
+        <span data-analytics-status="off">{legal.analyticsOff}</span>
+        <span data-analytics-status="on" hidden>{legal.analyticsOn}</span>
+        <span data-analytics-status="unavailable" hidden>{legal.analyticsUnavailable}</span>
+      </p>
+    </div>
   </main>
 </BaseLayout>

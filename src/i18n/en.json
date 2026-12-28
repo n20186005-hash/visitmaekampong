@@ -371,7 +371,7 @@
     "coordsLabel": "18.8642°N, 99.3498°E",
     "viewLocation": "View on Google Maps",
     "cta1": "Explore Village Story",
-    "cta2": "Live Weather & Guide",
+    "cta2": "Weather & Visitor Guide",
     "boardCategory": "Village",
     "boardTitle": "Mae Kampong",
     "boardEn": "Mae Kampong Village",
@@ -965,7 +965,9 @@
   },
   "weather": {
     "label": "Weather",
-    "heading": "Current weather & 7-day forecast for Mae Kampong",
+    "heading": "Chiang Mai weather forecast",
+      "forecastNote": "The Thai Meteorological Department provides the provincial forecast. Conditions at Mae Kampong may differ from the forecast for Chiang Mai.",
+      "forecastLink": "Check the official Chiang Mai forecast",
     "lead": "At about 1,300 m the village stays several degrees cooler than Chiang Mai. Check conditions before the climb — and keep a warm layer for dawn.",
     "nowTitle": "Right now",
     "feelsLike": "Feels like",
@@ -1427,7 +1429,7 @@
       }
     ],
     "factTitle": "Reference data",
-    "factText": "Weather from Open-Meteo; scores from Google reviews; location per GPS coordinates and Plus Code.",
+    "factText": "Provincial forecasts are available from the Thai Meteorological Department; ratings are from Google reviews; location is based on GPS coordinates and Plus Code.",
     "reviewTitle": "Reviews",
     "reviewSync": "Reviews · synced November 16, 2026",
     "reviewSource": "Synced from Google Maps user reviews on November 16, 2026; copyright belongs to the original authors and Google Maps.",
@@ -1448,15 +1450,15 @@
       "sections": [
         {
           "h": "Information we collect",
-          "p": "The site does not require personal information and does not store identifiable data."
+          "p": "You can read this guide without registering. Our hosting provider processes technical request information to deliver and protect the site."
         },
         {
           "h": "Cookies & analytics",
-          "p": "We use cookies only to remember language settings and do not share data with third parties for marketing."
+          "p": "Google Analytics is off by default. If you allow it in Cookie settings, Google Analytics uses cookies and receives page views and basic device and browser information to measure site usage. You can turn it off at any time in Cookie settings."
         },
         {
           "h": "External links",
-          "p": "The site links to Google Maps and external sources that have their own privacy policies."
+          "p": "External services, including Google Maps and Viator, apply their own privacy policies. A sponsored Viator link passes affiliate attribution information to Viator if you follow it."
         },
         {
           "h": "Contact us",
@@ -1485,18 +1487,23 @@
     "cookies": {
       "title": "Cookie settings",
       "updated": "Last updated: 2026",
-      "intro": "Cookies help remember language settings and improve your experience. You can toggle them below.",
+      "intro": "Choose whether to allow Google Analytics cookies to measure visits. Analytics is off unless you enable it, and you can change your choice here at any time.",
+      "analyticsAllow": "Allow analytics",
+      "analyticsDeny": "Turn off analytics",
+      "analyticsOn": "Analytics is on.",
+      "analyticsOff": "Analytics is off.",
+      "analyticsUnavailable": "Your browser did not save this choice.",
       "categories": [
         {
           "h": "Essential cookies",
-          "p": "Required for basic functions such as language selection",
+          "p": "Your browser stores your analytics choice locally so it can be applied on future visits.",
           "status": "Enabled",
           "subStatus": "Required",
           "active": true
         },
         {
           "h": "Analytics cookies",
-          "p": "Help understand usage in a non-identifiable way",
+          "p": "If allowed, Google Analytics receives page-view and device information to measure site usage.",
           "status": "Disabled",
           "subStatus": "Optional",
           "active": false
@@ -1586,7 +1593,7 @@
     "cookies": "Cookie settings",
     "disclaimerLead": "This is an independent educational visitor guide for learning, research and conservation.",
     "unofficial": "This website is an independent travel information project. We are not affiliated with any government agency or official organization.",
-    "dataSource": "Weather from Open-Meteo; ratings and reviews synced from Google Maps user reviews · September 2026.",
+    "dataSource": "Provincial forecast: Thai Meteorological Department. Ratings and reviews: Google Maps user reviews · September 2026.",
     "reviewSource": "Reviews synced from Google Maps user reviews, synced September 2026; copyright belongs to the original authors and Google Maps.",
     "imageCopyright": "Image rights: all images shown on this site remain the property and copyright of their original photographers.",
     "copyright": "© 2026 Mae Kampong Village · All rights reserved"
