@@ -6,8 +6,10 @@ import cloudflare from '@astrojs/cloudflare';
 export default defineConfig({
   site: 'https://visitmaekampong.com',
   output: 'static',
+  session: false,
   adapter: cloudflare({
-    platformProxy: { enabled: false },
+    prerenderEnvironment: 'node',
+    imageService: 'passthrough',
   }),
   build: {
     // Keep each language page as a real folder so Cloudflare Workers serves
