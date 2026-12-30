@@ -13,9 +13,13 @@ const { lang } = Astro.params as { lang: Lang };
 const m = { th, en, zh }[lang];
 const guide = m.guide;
 const plan = m.plan;
+const mapLabel = {en:'Explore five day trips on the Mae Kampong area map',th:'ดูแผนที่แม่กำปองและพื้นที่ใกล้เคียง 5 เส้นทาง',zh:'查看湄甘蓬周邊地圖與五條一日遊路線'}[lang];
 ---
 
 <TopicLayout lang={lang} messages={m} topic="plan">
+  <a class="block rounded-2xl border border-gold/40 bg-white/50 p-6 text-teak underline underline-offset-4 focus-visible:outline" href={`/${lang}/regional-map/`}>
+    {mapLabel}
+  </a>
   <section class="rounded-2xl border border-gold/40 bg-white/50 p-6">
     <p class="font-hand text-xl text-amber-700">{guide.hours.tag}</p>
     <p class="mt-1 font-display text-2xl text-teak">{guide.hours.time}</p>

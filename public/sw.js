@@ -59,6 +59,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // A regional itinerary must never resolve to a different cached page.
+  const mapPage = /^\/(th|en|zh)\/regional-map(?:\/(?:index\.html)?)?$/.exec(url.pathname);
+  if (mapPage) {
+    event.respondWith(fetch(request).catch(() => new Response({
+      en: 'You are offline. Reconnect to load the Mae Kampong area map.',
+      th: 'ออฟไลน์อยู่ กรุณาเชื่อมต่ออีกครั้งเพื่อเปิดแผนที่แม่กำปอง',
+      zh: '目前離線，請重新連線以載入湄甘蓬周邊地圖。'
+    }[mapPage[1]], {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Language': mapPage[1] === 'zh' ? 'zh-Hant' : mapPage[1] }
+    })));
+    return;
+  }
+
   // Navigations: network first, fall back to cached shell / home page.
   if (request.mode === 'navigate') {
     event.respondWith(

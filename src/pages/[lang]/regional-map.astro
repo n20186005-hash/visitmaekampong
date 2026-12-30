@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import { languagesList, languages, type Lang, getI18n } from '../../i18n/ui';
+import { copy, spots, routes } from '../../data/regionalMap';
+
+export function getStaticPaths() {
+  return languagesList.map(lang => ({params:{lang}}));
+}
+const { lang } = Astro.params as {lang: Lang};
+const { messages } = await getI18n(Astro.url);
+const local = (value: string) => value.split('|')[{en:0, th:1, zh:2}[lang]];
+const t = Object.fromEntries(Object.entries(copy).map(([k,v]) => [k,local(v)]));
+const faqs = [1,2,3].map(i => ({q:t['q'+i],a:t['a'+i]}));
+const home = '/' + lang + '/';
+const sources = [
+  'https://maiiam.com/en/visit',
+  'https://www.mots.go.th/news/1003404',
+  'https://www.thailandtourismdirectory.go.th/en/attraction/4573',
+  'https://www.chaeson.go.th/v/catalog/315',
+  'https://region2.prd.go.th/th/content/category/detail/id/1169/iid/41055',
+  'https://www.chiangmai.go.th/managing/public/D15/15D16Jan2024144459.pdf#page=11',
+  'https://www.touristpolice.go.th/contact-us'
+];
+const labels = t.sources.split(' · ');
+const nodes = [[32,225],[94,174],[146,128],[151,43],[211,103],[242,94],[274,73],[305,36]];
+---
+<BaseLayout lang={lang} messages={messages} path="regional-map" title={t.title} description={t.description} crumb={t.title} faqs={faqs}>
+  <main class="mx-auto max-w-3xl px-5 py-16 text-ink">
+    <nav><a href={home}>{messages.topics.homeLabel}</a>
+      {languagesList.filter(l=>l!==lang).map(l=><a href={'/'+l+'/regional-map/'}>{languages[l]}</a>)}
+    </nav>
+    <h1 class="font-display text-3xl md:text-5xl text-teak">{t.title}</h1>
+    <p>{t.intro}</p>
+    <figure id="map">
+      <svg viewBox="0 0 340 255" role="img" aria-labelledby="map-title">
+        <title id="map-title">{t.caption}</title>
+        <rect width="340" height="255" rx="18" fill="#f5edd9"/>
+        <path d="M0 128 Q52 76 90 109 T188 66 T340 22 V0 H0Z" fill="#dae4cb"/>
+        <path d="M0 90L51 28L78 63L108 12L144 64M182 51L224 10L266 53" fill="none" stroke="#94af8e" stroke-width="3"/>
+        <path d="M340 106Q298 77 266 113T175 165T94 224L87 255" fill="none" stroke="#add4d6" stroke-width="8"/>
+        {['M32 225 Q94 100 211 103 L242 94','M146 128 Q203 55 274 73 L305 36','M94 174 Q84 99 151 43 Q225 42 242 94','M32 225 L94 174 L146 128','M146 128 L151 43 L211 103'].map((d,i)=>
+          <path d={d} fill="none" stroke={routes[i][0]} stroke-width="3.6" stroke-dasharray="6 4"/>)}
+        {nodes.map(([x,y],i)=><g transform={'translate('+x+' '+y+')'}>
+          <circle r="13" fill="#fffaf0" stroke="#44372a" stroke-width="1.5"/>
+          <text text-anchor="middle" y="5" font-size="15" fill="#332819">{i+1}</text>
+        </g>)}
+        <g fill="#567857">{[192,222,284,302].map((x,i)=><path transform={'translate('+x+' '+(192-i*7)+')'} d="M0 0l-11 22h8v8h6v-8h8Z"/>)}</g>
+      </svg>
+      <figcaption>{t.caption}</figcaption>
+      <ol class="grid sm:grid-cols-2">{spots.map((s,i)=><li>{i+1} · <a href={home+s[0]+'/'}>{local(s[2])}</a></li>)}</ol>
+    </figure>
+    <nav>{routes.map(([color,,name],i)=><a style={{backgroundColor:color}} class="jump" href={'#route-'+i}>{local(name)} · {routes[i][4].map(step=>step[0]+1).join(' → ')}</a>)}</nav>
+    <p>{t.how}</p>
+    {routes.map(([color,hours,name,lead,steps],i)=>
+      <section id={'route-'+i} tabindex="-1" style={{borderTop:'4px solid '+color}}>
+        <h2>{local(name)} · {hours} {t.hr}</h2>
+        <p>{local(lead)}</p>
+        <ol>{steps.map(step=>{
+          const [id,time] = step;
+          const [path,minutes,label,detail] = spots[id];
+          return <li>
+            <h3>{id+1} · <a href={home+path+'/'}>{local(label)}</a></h3>
+            <div>{step.length===3?t.walk:t.drive} {time} {t.min} · {t.stay} {minutes} {t.min}</div>
+            <p>{local(detail)}</p>
+          </li>
+        })}</ol>
+        {i===0 && lang==='en' && <p>Prefer an English guide for a village day without the museum? <a href="/en/#village-tour-title">Compare the independent walk and optional paid Viator trip</a>. We may earn a commission on bookings.</p>}
+      </section>
+    )}
+    <section><h2>{t.safety}</h2><p>{t.rain}</p><p>{t.road}</p>
+      <a href={home+'transport/'}>{messages.topics.transport.navLabel}</a>
+    </section>
+    <section><h2>{messages.topics.faqTitle}</h2>
+      {faqs.map(f=><div><h3>{f.q}</h3><p>{f.a}</p></div>)}
+    </section>
+    <section><h2>{t.refs}</h2><nav>{sources.map((url,i)=><a href={url}>{labels[i]}</a>)}</nav></section>
+  </main>
+  <Footer lang={lang} messages={messages}/>
+</BaseLayout>
+<style>
+  main{overflow-wrap:anywhere;line-height:1.7}
+  h1,h2,h3{line-height:1.35;font-weight:650;margin-top:1em}
+  h2{font-size:1.55rem;margin-top:0}
+  h3{font-size:1.14rem}
+  figure,p,nav,section{margin-block:1rem}
+  svg{width:100%;max-width:32rem;margin:auto;display:block}
+  figcaption{text-align:center;margin:.75rem 0}
+  section{border-radius:1rem;padding:clamp(.85rem,4vw,2rem);background:#fffcf5}
+  a{color:#774011;text-decoration:underline;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:.55rem}
+  nav a,figure a{display:inline-flex;align-items:center;min-height:48px;max-width:100%}
+  .jump{color:white;border-radius:.65rem;padding:.4rem .85rem;justify-content:center}
+  :focus-visible{outline:3px solid #124974;outline-offset:4px}
+  @media(max-width:480px){.jump{width:100%}}
+</style>
