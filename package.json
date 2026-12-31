@@ -9,21 +9,16 @@
     "compress": "node scripts/compress-gallery.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/gen-sitemap.mjs",
+    "postbuild": "node scripts/gen-sitemap.mjs && node scripts/pages-static.mjs",
     "i18n:hant": "node scripts/zh-hant.mjs",
     "preview": "astro preview",
-    "check": "astro check",
-    "deploy": "npm run build && wrangler deploy",
-    "cf:dev": "npm run build && wrangler dev",
-    "cf:tail": "wrangler tail"
+    "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.11",
     "@tailwindcss/vite": "^4.0.0",
     "astro": "7.5.5",
     "sharp": "^0.35.3",
-    "tailwindcss": "^4.0.0",
-    "wrangler": "^4.131.2"
+    "tailwindcss": "^4.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

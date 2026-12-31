@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const DIST = existsSync('dist/client/th/index.html') ? 'dist/client' : 'dist';
+const DIST = 'dist';
 const SITE = 'https://visitmaekampong.com';
 const LANGS = ['th', 'en', 'zh'];
 // /zh/ is Traditional Chinese — announce it language-only and per region.
